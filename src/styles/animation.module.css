@@ -1,0 +1,44 @@
+    .slide{
+        animation: slide .6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    }
+    .delay01{
+        animation-delay: .1s;
+    }
+    .delay02{
+        animation-delay: .2s;
+    }
+    .delay03{
+        animation-delay: .3s;
+    }
+    .delay04{
+        animation-delay: .4s;
+    }
+    .delay05{
+        animation-delay: .5s;
+    }
+    .delay06{
+        animation-delay: .6s;
+    }
+    .delay07{
+        animation-delay: .7s;
+    }
+    .delay08{
+        animation-delay: .8s;
+    }
+    .delay09{
+        animation-delay: .9s;
+    }
+    .delay1{
+        animation-delay: 1s;
+    }
+
+    @keyframes slide{
+        0% {
+            opacity: 0;
+            -webkit-transform: translateY(100px);
+        }
+        100% {
+            opacity: 1;
+            -webkit-transform: translateY(0px);
+        }
+    }

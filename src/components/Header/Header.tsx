@@ -1,18 +1,14 @@
 import styles from "./Header.module.css"
-import { APP } from "@/constants/constants"
-import { Geist } from "next/font/google";
-import Link from "next/link";
+import animateStyles from "@/styles/animation.module.css"
+import Link from "next/link"
+import { APP, ROUTES } from "@/constants/constants"
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-  });
 
 export default function Header(){
     return (
-        <header className={styles.header}>
-            <Link href="/" className={styles.name}>
-                <h1 className={`${styles.name__header} ${geistSans.variable}`}>{APP.NAME}</h1>
+        <header className={`${styles.header} ${animateStyles.slide}`}>
+            <Link href={ROUTES.ABOUT} className={styles.name}>
+                <h1 className={`${styles.name__header}`}>{APP.NAME}</h1>
             </Link>
         </header>
     )

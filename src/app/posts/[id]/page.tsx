@@ -1,8 +1,8 @@
 "use client"
 
 import posts from "../../../data/posts.json"
-import galleryStyles from "@/app/components/Gallery/Gallery.module.css"
-import previewStyles from "@/app/components/Preview/Preview.module.css"
+import galleryStyles from "@/app/about/components/Gallery/Gallery.module.css"
+import animateStyles from "@/styles/animation.module.css"
 import styles from "./page.module.css"
 
 import { motion } from "framer-motion"
@@ -28,8 +28,8 @@ export default function PostPage({ params }: { params: { id: string } }) {
     }
     return (
       <div className={`${styles.project} content`}>
-        <h1 className={styles.header}>{post?.name}</h1>
-        <div className={styles.content}>
+        <h1 className={`${styles.header} ${animateStyles.slide} ${animateStyles.delay01}`}>{post?.name}</h1>
+        <div className={`${styles.content} ${animateStyles.slide} ${animateStyles.delay03}`}>
           {post?.content.map((el, index) => <p key={index} className={styles.text}>{el}</p>)}
         </div>
         <div className={`${galleryStyles.columns} ${styles.columns}`}>

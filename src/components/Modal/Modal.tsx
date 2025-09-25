@@ -33,6 +33,6 @@ export default function Modal({ isOpen, onClose, children, className, isCross }:
           </motion.div>
         </motion.div>}
         </AnimatePresence>,
-        document.getElementById("root")!
+        document.body!
       );
 }

@@ -2,7 +2,7 @@
 
 import styles from "./LoadScreen.module.css"
 import Link from "next/link"
-import { APP } from "@/constants/constants"
+import { APP, ROUTES } from "@/constants/constants"
 import { useEffect } from "react"
 
 
@@ -16,7 +16,7 @@ export default function LoadScreen(){
                 <div className={styles.block}></div>
                 <div className={styles.name}>{APP.NAME}</div>
             </div>
-            <Link href="/about" className={styles.button}>Enter</Link>
+            <Link href={ROUTES.ABOUT} className={styles.button}>Enter</Link>
         </div>
     )
 }

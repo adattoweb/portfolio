@@ -17,20 +17,22 @@ export default function Gallery(){
     const secondSlice = posts.slice(mid, posts.length)
     function GalleryItem({id, name, src}:ItemProps){
         return (
-            <Link href={ROUTES.POSTS.BYID(id)} className={styles.item} draggable={false}>
-                <motion.div className={styles.image__wrapper} whileHover={{scale: 0.95}} transition={{duration: 0.8,type: "spring",stiffness: 100,damping: 15,ease: "easeInOut"}}>
-                    <Image className={styles.image} width={500} height={500} src={src} alt={`${name} image`} draggable={false}/>
-                </motion.div>
-                <p className={styles.item__name}>{name}</p>
-            </Link>
+            <motion.div initial={{translateY: 100, opacity: 0}} transition={{duration: 0.4, delay: 0.8}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
+                <Link href={ROUTES.POSTS.BYID(id)} className={styles.item} draggable={false}>
+                    <motion.div className={styles.image__wrapper} whileHover={{ scale: 0.95 }} transition={{ duration: 0.4, type: "spring", stiffness: 100, damping: 15, ease: "easeInOut" }}>
+                        <Image className={styles.image} width={500} height={500} src={src} alt={`${name} image`} draggable={false} />
+                    </motion.div>
+                    <p className={styles.item__name}>{name}</p>
+                </Link>
+            </motion.div>
         )
     }
     return (
         <div className={styles.gallery} id="gallery">
-            <div className={styles.headers}>
+            <motion.div className={styles.headers} initial={{translateY: 100, opacity: 0}} transition={{duration: 0.4, delay: 0.4}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
                 <h2 className={styles.header}>Frontend Developer.</h2>
                 <h2 className={styles.header}>Next. React. JavaScript.</h2>
-            </div>
+            </motion.div>
             <div className={styles.columns}>
                 <div className={styles.column}>
                     {firstSlice.map(el => <GalleryItem key={el.id} id={el.id} name={el.name} src={el.preview}/>)}
