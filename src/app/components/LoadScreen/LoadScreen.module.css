@@ -1,0 +1,87 @@
+.screen{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.header{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.block{
+    width: 70px;
+    height: 70px;
+    background: #FEF62A;
+    animation: loading infinite 3s 1s;
+}
+.name{
+    font-weight: 600;
+    font-size: 36px;
+    color: #FEF62A;
+}
+.button{
+    width: 100%;
+    border: 2px solid #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 20px;
+    margin-top: 20px;
+    color: #fff;
+    padding: 5px 0px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out all;
+    user-select: none;
+}
+.button:hover{
+    background-color: #fff;
+    color: #000;
+}
+@keyframes loading {
+    0%{
+        transform: rotate(0deg);
+        border-radius: 0%;
+    }
+    25%{
+        transform: rotate(90deg);
+        border-radius: 0%;
+    }
+    50%{
+        transform: rotate(90deg);
+        border-radius: 50%;
+    }
+    75%{
+        transform: rotate(0deg);
+        border-radius: 50%;
+    }
+    100%{
+        transform: rotate(0deg);
+        border-radius: 0%;
+    }
+}
+@media screen and (max-width: 800px) {
+    .block{
+        width: 60px;
+        height: 60px;
+    }
+    .name{
+        font-size: 30px;
+    }
+    .button{
+        font-size: 18px;
+    }
+}
+@media screen and (max-width: 350px) {
+    .block{
+        width: 50px;
+        height: 50px;
+    }
+    .name{
+        font-size: 24px;
+    }
+    .button{
+        font-size: 16px;
+    }
+}

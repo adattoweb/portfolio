@@ -1,0 +1,44 @@
+import styles from "./Gallery.module.css"
+import { motion } from "framer-motion";
+import Link from "next/link";
+import Image from "next/image"
+import posts from "@/data/posts.json"
+import { ROUTES } from "@/constants/constants";
+
+interface ItemProps {
+    id: string;
+    name: string;
+    src: string;
+}
+
+export default function Gallery(){
+    const mid = Math.ceil(posts.length / 2)
+    const firstSlice = posts.slice(0, mid)
+    const secondSlice = posts.slice(mid, posts.length)
+    function GalleryItem({id, name, src}:ItemProps){
+        return (
+            <Link href={ROUTES.POSTS.BYID(id)} className={styles.item} draggable={false}>
+                <motion.div className={styles.image__wrapper} whileHover={{scale: 0.95}} transition={{duration: 0.8,type: "spring",stiffness: 100,damping: 15,ease: "easeInOut"}}>
+                    <Image className={styles.image} width={500} height={500} src={src} alt={`${name} image`} draggable={false}/>
+                </motion.div>
+                <p className={styles.item__name}>{name}</p>
+            </Link>
+        )
+    }
+    return (
+        <div className={styles.gallery} id="gallery">
+            <div className={styles.headers}>
+                <h2 className={styles.header}>Frontend Developer.</h2>
+                <h2 className={styles.header}>Next. React. JavaScript.</h2>
+            </div>
+            <div className={styles.columns}>
+                <div className={styles.column}>
+                    {firstSlice.map(el => <GalleryItem key={el.id} id={el.id} name={el.name} src={el.preview}/>)}
+                </div>
+                <div className={styles.column}>
+                    {secondSlice.map(el => <GalleryItem key={el.id} id={el.id} name={el.name} src={el.preview}/>)}
+                </div>
+            </div>
+        </div>
+    )
+}

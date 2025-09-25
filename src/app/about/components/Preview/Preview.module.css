@@ -1,0 +1,181 @@
+.wrapper{
+  height: calc(100vh - 75px)
+}
+.preview{
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url("/background.png");
+  }
+  .circle, .square{
+    width: 200px;
+    height: 200px;
+    background-image: url("/background-div.png");
+    position: absolute;
+  }
+  .circle{
+    border-radius: 50%;
+  }
+  #circle1{
+    top: -150px;
+    left: -300px;
+  }
+  .square{
+    border-radius: 24px;
+  }
+  #square1{
+    top: -40px;
+    left: 120px;
+  }
+  .contain{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .text{
+    position: absolute;
+    width: 500px;
+  }
+  .name{
+    font-size: 50px;
+    font-weight: 600;
+    background: linear-gradient(to right, #fedb2a 0%, #fff767 50%, #fedb2a 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .description{
+    font-size: 50px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .button{
+    width: 160px;
+    margin: 15px auto 0 auto;
+    border: 2px solid #fff;
+    font-size: 24px;
+    font-weight: 600;
+    padding: 5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s ease-in-out all;
+    user-select: none;
+    display: inline-block;
+  }
+  .button:hover{
+    background-color: #fff;
+    color: #000;
+}
+
+@media screen and (max-width: 1050px) {
+  .name, .description{
+    font-size: 40px;
+  }
+  .circle, .square{
+    width: 150px;
+    height: 150px;
+  }
+  #circle1{
+    top: -110px;
+    left: -220px;
+  }
+  #square1{
+    top: -50px;
+    left: 100px;
+  }
+  .button{
+    font-size: 20px;
+    width: 130px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .name, .description{
+    font-size: 35px;
+  }
+  .circle, .square{
+    width: 130px;
+    height: 130px;
+  }
+  #circle1{
+    top: -90px;
+    left: -190px;
+  }
+  #square1{
+    top: -50px;
+    left: 100px;
+  }
+  .square{
+    border-radius: 12px;
+  }
+  .button{
+    font-size: 18px;
+    width: 110px;
+  }
+}
+@media screen and (max-width: 530px) {
+  .name, .description{
+    font-size: 30px;
+  }
+  .circle, .square{
+    width: 130px;
+    height: 130px;
+  }
+  #circle1{
+    top: -90px;
+    left: -160px;
+  }
+  #square1{
+    top: -50px;
+    left: 80px;
+  }
+  .button{
+    font-size: 16px;
+    width: 100px;
+    margin: 10px auto 0 auto;
+  }
+}
+@media screen and (max-width: 470px) {
+  .circle, .square{
+    width: 100px;
+    height: 100px;
+  }
+  #circle1{
+    top: -70px;
+  }
+  #square1{
+    top: -50px;
+  }
+}
+@media screen and (max-width: 400px) {
+  .name, .description{
+    font-size: 26px;
+  }
+  .circle, .square{
+    width: 80px;
+    height: 80px;
+  }
+  #circle1{
+    top: -70px;
+    left: -140px;
+  }
+  #square1{
+    top: -50px;
+    left: 80px;
+  }
+}
+@media screen and (max-width: 320px) {
+  .name, .description{
+    font-size: 22px;
+  }
+  .button{
+    font-size: 14px;
+    width: 89px;
+    margin: 10px auto 0 auto;
+  }
+}

@@ -1,0 +1,119 @@
+.info{
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    color: #fff;
+}
+.about{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.about__header{
+    font-size: 24px;
+    font-weight: 600;
+}
+.about__text{
+    max-width: 850px;
+    font-size: 20px;
+    font-weight: 400;
+}
+.email{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.email__get{
+    font-size: 22px;
+    font-weight: 400;
+}
+.email__get span{
+    color: #A3A3A3;
+}
+.email__email{
+    font-weight: 600;
+    font-size: 50px;
+}
+@media screen and (max-width: 1600px) {
+    .about__header{
+        font-size: 22px;
+    }
+    .about__text{
+        font-size: 18px;
+        max-width: 650px;
+    }
+    .email__get{
+        font-size: 20px;
+    }
+    .email__email{
+        font-size: 42px;
+    }
+}
+@media screen and (max-width: 1400px) {
+    .email__get{
+        font-size: 18px;
+    }
+    .email__email{
+        font-size: 34px;
+    }
+}
+@media screen and (max-width: 1050px) {
+    .about__text{
+        max-width: max-content;
+    }
+}
+@media screen and (max-width: 850px) {
+    .about{
+        gap: 10px;
+    }
+    .about__header{
+        font-size: 20px;
+    }
+    .about__text, .email__get{
+        font-size: 16px;
+    }
+    .email__email{
+        font-size: 28px;
+    }
+    .info{
+        gap: 60px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .email__email{
+        font-size: 24px;
+    }
+}
+@media screen and (max-width: 530px) {
+    .about{
+        gap: 7px;
+    }
+    .about__header{
+        font-size: 18px;
+    }
+    .about__text, .email__get{
+        font-size: 14px;
+    }
+    .email__email{
+        font-size: 18px;
+    }
+}
+@media screen and (max-width: 300px) {
+    .about{
+        gap: 5px;
+    }
+    .about__header{
+        font-size: 16px;
+    }
+    .about__text, .email__get{
+        font-size: 12px;
+    }
+    .email__email{
+        font-size: 16px;
+    }
+    .info{
+        gap: 40px;
+    }
+}
