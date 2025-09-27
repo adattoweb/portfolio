@@ -19,6 +19,7 @@
 .image__wrapper{
     position: relative;
     overflow: hidden;
+    user-select: none;
 }
 /* .image__wrapper:hover .image{
     transform: scale(1.03);

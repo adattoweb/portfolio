@@ -9,6 +9,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 
 export default function PostPage({ params }: { params: { id: string } }) {
+  const isEn = localStorage.getItem("adattoweb-lang") === "en"
   const post = posts.find(p => p.id === params.id)
 
   if (!post) return <h1>Пост не знайдено</h1>
@@ -21,7 +22,7 @@ export default function PostPage({ params }: { params: { id: string } }) {
   function Project(){
     function ProjectImage({ src }:{src: string}){
       return (
-        <motion.div className={galleryStyles.image__wrapper} whileHover={{ scale: 0.95 }} transition={{ duration: 0.8, type: "spring", stiffness: 100, damping: 15, ease: "easeInOut" }}>
+        <motion.div className={galleryStyles.image__wrapper} whileHover={{ scale: 0.95 }} transition={{ duration: 0.8, type: "spring", stiffness: 100, damping: 15, ease: "easeInOut" }} initial={{translateY: 100, opacity: 0}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
           <Image className={galleryStyles.image} width={500} height={500} src={src} alt={`${post?.name} image`} draggable={false} />
         </motion.div>
       )
@@ -29,8 +30,9 @@ export default function PostPage({ params }: { params: { id: string } }) {
     return (
       <div className={`${styles.project} content`}>
         <h1 className={`${styles.header} ${animateStyles.slide} ${animateStyles.delay01}`}>{post?.name}</h1>
+        <p className={`${styles.description} ${animateStyles.slide} ${animateStyles.delay02}`}>{isEn ? post?.description : post?.descriptionua}</p>
         <div className={`${styles.content} ${animateStyles.slide} ${animateStyles.delay03}`}>
-          {post?.content.map((el, index) => <p key={index} className={styles.text}>{el}</p>)}
+          {isEn ? post?.content.map((el, index) => <p key={index} className={styles.text}>{el}</p>) : post?.contentua.map((el, index) => <p key={index} className={styles.text}>{el}</p>)}
         </div>
         <div className={`${galleryStyles.columns} ${styles.columns}`}>
                 <div className={galleryStyles.column}>
