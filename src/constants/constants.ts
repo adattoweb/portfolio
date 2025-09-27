@@ -6,6 +6,7 @@ export const ROUTES = {
         BYID: (id: string) => `/posts/${id}`
     }
 }
+export const ROUTESWITHOUTNAVIGATION = [ROUTES.HOME]
 export const APP = {
     NAME: "adattoweb",
     EMAIL: "@adattoweb123.gmail.com"

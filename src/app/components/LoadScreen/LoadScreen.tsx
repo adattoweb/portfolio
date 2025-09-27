@@ -1,15 +1,9 @@
-"use client"
-
 import styles from "./LoadScreen.module.css"
 import Link from "next/link"
 import { APP, ROUTES } from "@/constants/constants"
-import { useEffect } from "react"
 
 
 export default function LoadScreen(){
-    useEffect(() => {
-        document.getElementById("root")?.classList.add("withoutnav")
-    }, [])
     return (
         <div className={styles.screen}>
             <div className={styles.header}>
@@ -20,3 +14,4 @@ export default function LoadScreen(){
         </div>
     )
 }
+LoadScreen.hideLayout = true;

@@ -11,7 +11,6 @@ import styles from "./page.module.css"
 export default function Container() {
     const lang = localStorage.getItem("adattoweb-lang")
     useEffect(() => {
-        document.getElementById("root")?.classList.remove("withoutnav")
         setTimeout(() => {
             setIsOpen(lang === null)
         }, 1000)

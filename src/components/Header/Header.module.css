@@ -20,9 +20,6 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-:global(.wrapper.withoutnav) .header{
-    display: none
-}
 @media screen and (max-width: 1400px) {
     .name{
         padding: 6px 12px;
