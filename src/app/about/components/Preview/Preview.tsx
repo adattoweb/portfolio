@@ -2,10 +2,11 @@ import styles from "./Preview.module.css"
 import animateStyles from "@/styles/animation.module.css"
 import Link from "next/link";
 import { APP } from "@/constants/constants";
+import { cookies } from "next/headers";
 
-export default function Preview(){
-  const lang = localStorage.getItem("adattoweb-lang")
-  const isEn = lang === "en" || lang === null
+export default async function Preview(){
+  const cookieStore = await cookies()
+  const lang = cookieStore.get('lang')?.value
     return (
       <div className={styles.wrapper}>
         <div className={styles.preview}>
@@ -14,9 +15,9 @@ export default function Preview(){
             <div className={styles.square} id={styles.square1}></div>
             <div className={`${styles.text} ${animateStyles.slide} ${animateStyles.delay04}`}>
               <div className={styles.name}>{APP.NAME}</div>
-              <div className={styles.description}>{isEn ? "Quality. Clarity. Trust" : "Якість. Чіткість. Довіра"}</div>
-              <Link href="#gallery" className={styles.button} draggable={false}>{isEn ? "Portfolio" : "Портфоліо"}</Link>
-          </div>
+              <div className={styles.description}>{lang === "en" ? "Quality. Clarity. Trust" : "Якість. Чіткість. Довіра"}</div>
+              <Link href="#gallery" className={styles.button} draggable={false}>{lang === "en" ? "Portfolio" : "Портфоліо"}</Link>
+            </div>
           </div>
         </div>
       </div>

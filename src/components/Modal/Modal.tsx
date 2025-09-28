@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion"
 import styles from "./Modal.module.css"
 import { ReactNode } from "react";
 
+import { useState, useEffect } from "react";
+
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -15,6 +17,11 @@ interface ModalProps {
 
 
 export default function Modal({ isOpen, onClose, children, className, isCross }:ModalProps){
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if(!mounted) return null
   function Cross(){
     return (
       <div className={styles.cross}>

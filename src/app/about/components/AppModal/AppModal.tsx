@@ -2,17 +2,21 @@
 
 import styles from "./AppModal.module.css"
 import Modal from "@/components/Modal/Modal"
+import { getCookie, setCookie } from "@/utils/aCookies";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion"
 
-interface ModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-}
-
-export default function AppModal({ isOpen, onClose }:ModalProps){
+export default function AppModal(){
+    const [isOpen, setIsOpen] = useState(false)
+    useEffect(() => {
+        const lang = getCookie("lang")
+        setTimeout(() => {
+            setIsOpen(lang === null)
+        }, 1000)
+    }, [])
     function switchLang(lang:string){
-        localStorage.setItem("adattoweb-lang", lang)
-        onClose()
+        setCookie("lang", lang, 60 * 60 * 24 * 1000)
+        setIsOpen(false)
     }
     return (
         <Modal isOpen={isOpen} onClose={() => {}} isCross={false}>
