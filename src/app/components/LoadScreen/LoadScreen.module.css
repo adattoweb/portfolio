@@ -24,6 +24,13 @@
     opacity: 0;
     animation: name-slide-in linear 1.8s 1s forwards;
 }
+.text{
+    font-size: 16px;
+    font-weight: 600;
+    color: #FEF62A;
+    opacity: 0;
+    animation: name-slide-in linear 1.8s 1s forwards;
+}
 .button{
     width: 100%;
     border: 2px solid #fff;
