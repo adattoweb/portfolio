@@ -2,6 +2,7 @@
 
 import styles from "./page.module.css"
 import animateStyles from "@/styles/animation.module.css"
+import { getCookie } from "@/utils/aCookies"
 import { SubmitHandler, useForm } from "react-hook-form"
 
 interface IForm {
@@ -10,6 +11,7 @@ interface IForm {
 }
 
 export default function Login() {
+    const lang = getCookie("lang") ?? "en"
     const { register, handleSubmit, formState } = useForm<IForm>({
         mode: 'onChange', // коли буде відображатись помилка, зазвичай при натисненні на кнопку
     })
@@ -23,19 +25,19 @@ export default function Login() {
     return (
         <div className={styles.page}>
             <div className={`${styles.wrapper} ${animateStyles.slide} ${animateStyles.delay04}`}>
-                <h2 className={styles.header}>Login</h2>
+                <h2 className={styles.header}>{lang === "en" ? "Login" : "Вхід"}</h2>
                 <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
                     <div className={styles.input__wrapper}>
-                        <label htmlFor="username" className={styles.label}>Username</label>
-                        <input className={styles.input} type="text" id="username" {...register('username', {required: "This field is required"})} autoComplete="off" />
+                        <label htmlFor="username" className={styles.label}>{lang === "en" ? "Username" : "Нікнейм"}</label>
+                        <input className={styles.input} type="text" id="username" {...register('username', {required: lang === "en" ? "This field is required" : "Це поле є обов'язковим"})} autoComplete="off" />
                         {usernameError && <p className={styles.error}>{usernameError}</p>}
                     </div>
                     <div className={styles.input__wrapper}>
-                        <label htmlFor="password" className={styles.label}>Password</label>
-                        <input className={styles.input} type="password"id="password" {...register('password', {required: "This field is required"})}/>
+                        <label htmlFor="password" className={styles.label}>{lang === "en" ? "Password" : "Пароль"}</label>
+                        <input className={styles.input} type="password"id="password" {...register('password', {required: lang === "en" ? "This field is required" : "Це поле є обов'язковим"})}/>
                         {passwordError && <p className={styles.error}>{passwordError}</p>}
                     </div>
-                    <button className={styles.button} type="submit">Login</button>
+                    <button className={styles.button} type="submit">{lang === "en" ? "Login" : "Увійти"}</button>
                 </form>
             </div>
         </div>

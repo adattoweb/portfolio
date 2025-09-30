@@ -4,9 +4,12 @@ import styles from "./Info.module.css"
 import { APP } from "@/constants/constants"
 import { getCookie } from "@/utils/aCookies"
 import { motion } from "framer-motion"
+import { useRef } from "react"
 
 export default function Info(){
     const lang = getCookie("lang") ?? "en"
+    const copyRef = useRef<HTMLSpanElement>(null)
+    let isCopied = false
     function About(){
         return (
             <div className={styles.about}>
@@ -21,9 +24,14 @@ export default function Info(){
         )
     }
     function Email(){
+        function copy(){
+            navigator.clipboard.writeText(APP.EMAIL)
+            isCopied = !isCopied
+            copyRef!.current!.innerHTML = `(${lang === "en" ? !isCopied ? "Click to copy" : "Copied" : !isCopied ? "Клікніть, щоб скопіювати" : "Скопійовано"})`
+        }
         return (
-            <motion.div className={styles.email} onClick={() => navigator.clipboard.writeText(APP.EMAIL)} initial={{translateY: 50, opacity: 0}} transition={{duration: 0.2, delay: 0.4}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
-                <p className={styles.email__get}>{lang === "en" ? "Get in touch" : "Зв’язатися"} <span>({lang === "en" ? "Click to copy" : "Клікніть, щоб скопіювати"})</span></p>
+            <motion.div className={styles.email} onClick={copy} initial={{translateY: 50, opacity: 0}} transition={{duration: 0.2, delay: 0.4}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
+                <p className={styles.email__get}>{lang === "en" ? "Get in touch" : "Зв’язатися"} <span ref={copyRef}>({lang === "en" ? "Click to copy" : "Клікніть, щоб скопіювати"})</span></p>
                 <p className={styles.email__email}>{APP.EMAIL}</p>
             </motion.div>
         )
