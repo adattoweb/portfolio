@@ -14,4 +14,3 @@ export default function LoadScreen(){
         </div>
     )
 }
-LoadScreen.hideLayout = true;

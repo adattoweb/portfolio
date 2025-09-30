@@ -13,12 +13,16 @@
     width: 70px;
     height: 70px;
     background: #FEF62A;
-    animation: loading infinite 3s 1s;
+    animation: block-slide-in ease-out 1.8s 1s forwards;
+    opacity: 0;
+    /* animation: loading infinite 3s 1s; */
 }
 .name{
     font-weight: 600;
     font-size: 36px;
     color: #FEF62A;
+    opacity: 0;
+    animation: name-slide-in linear 1.8s 1s forwards;
 }
 .button{
     width: 100%;
@@ -34,10 +38,58 @@
     cursor: pointer;
     transition: 0.2s ease-in-out all;
     user-select: none;
+    animation: button-slide-in linear 1.8s 1s forwards;
+    opacity: 0;
 }
 .button:hover{
     background-color: #fff;
     color: #000;
+}
+@keyframes name-slide-in{
+    0%{
+        transform: translateX(-50px);
+        opacity: 0;
+    }10%{
+        transform: translateX(-50px);
+        opacity: 0;
+    }20%{
+        transform: translateY(0px);
+        opacity: 1;
+    }100%{
+        opacity: 1;
+    }
+}
+@keyframes button-slide-in{
+    0%{
+        transform: translateY(-50px);
+    }40%{
+        transform: translateY(-50px);
+        opacity: 0;
+    }50%{
+        transform: translateY(0px);
+        opacity: 1;
+    }100%{
+        opacity: 1;
+    }
+}
+@keyframes block-slide-in{
+    0%{
+        transform: translateY(-50px);
+    }10%{
+        opacity: 1;
+        transform: translateY(0px);
+        transform: rotate(0deg)
+    }20%{
+    }30%{
+        transform: rotate(90deg);
+    }40%{
+        transform: rotate(90deg);
+    }60%{
+        transform: rotate(180deg);
+    }100%{
+        transform: rotate(180deg);
+        opacity: 1;
+    }
 }
 @keyframes loading {
     0%{
