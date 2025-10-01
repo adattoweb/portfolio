@@ -1,19 +1,75 @@
+"use client"
+import { getCookie } from "@/utils/aCookies"
 import styles from "../page.module.css"
 import Paragraph from "./Paragraph"
 import { useState, useRef, useEffect } from "react"
+import posts from "@/data/posts.json"
+import { APP } from "@/constants/constants"
+import Link from "next/link"
 
 const nickname:string = "user"
 
 export default function DynamicHistory(){
+    const lang = getCookie("lang") ?? "en"
     const inputRef = useRef<HTMLInputElement>(null)
     const [historyArray, setHistoryArray] = useState<string[]>([])
     const historyRef = useRef<string[]>([])
+    function addHistory(newValue: string){
+      historyRef.current = [...historyRef.current, newValue]
+      setHistoryArray(historyRef.current)
+    }
+    const findProject = (name:string) => posts.find(el => el.name.toLowerCase() === name.toLowerCase())
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
           if (event.key === "Enter" && inputRef.current) {
-            historyRef.current = [...historyRef.current, inputRef.current.value]
-            setHistoryArray(historyRef.current)
-            inputRef.current.value = "";
+            const inputValue = inputRef.current.value.toLowerCase().trim();
+            addHistory(`${nickname}: ${inputRef.current.value}`.toLowerCase())
+            if(inputValue === "help"){
+              addHistory("------------------------------------------------------------------------------------")
+              addHistory(lang === "en" ? "portfolio - list of projects" : "portfolio - список проєктів")
+              addHistory(lang === "en" ? "portfolio [name] - get project info" : "portfolio [назва] - отримати опис проєкту")
+              addHistory(lang === "en" ? "get bio - get biography" : "get bio - отримати біографію")
+              addHistory(lang === "en" ? "get email - get email address" : "get email - отримати пошту")
+              addHistory(lang === "en" ? "clear - clear the terminal" : "clear - очистити термінал")             
+            }else if(inputValue === "portfolio"){
+              addHistory(lang === "en" ? "Usage: portfolio [name]" : "Використання: portfolio [назва]")
+              const getText = (name: string) => `${name.toUpperCase()} - ${lang === "en" ? findProject(name.toLowerCase())?.description : findProject(name.toLowerCase())?.descriptionua}`
+              addHistory("------------------------------------------------------------------------------------")  
+              addHistory(getText("magma"))
+              addHistory(getText("neoword"))
+              addHistory(getText("poemus"))
+              addHistory(getText("bloodcraft"))
+              addHistory(getText("terrarium"))
+            } else if(inputValue.includes("portfolio")){
+              const projectName = inputValue.split(" ")[1]
+              const project = findProject(projectName)
+              if(project !== undefined){
+                addHistory("------------------------------------------------------------------------------------") 
+                const content = lang === "en" ? project?.content : project?.contentua
+                for(let i = 0; i < content!.length; i++){
+                  addHistory(content![i])
+                }
+                for(let i = 0; i < project.images.length; i++){
+                  addHistory(`###${project.images[i]}`)
+                }
+              } else {
+                addHistory(lang === "en" ? "Unknown project" : "Невідомий проєкт")
+              }
+            } else if(inputValue === "clear"){
+              setHistoryArray([])
+              historyRef.current = []
+            } else if(inputValue === "get"){
+              addHistory("get bio/email")
+            } else if(inputValue === "get bio"){
+              addHistory(lang === "en" 
+                ? "I’m adattoweb, a frontend developer from Ukraine with 1 year of experience in React development. I specialize in building web interfaces using Next.js, React, and JavaScript. I can create simple layouts from scratch and bring designs to life with clean, functional code. My focus is on delivering user-friendly solutions while continually growing my skills in modern frontend technologies." 
+                : "Я — adattoweb, фронтенд-розробник з України з 1 роком досвіду в розробці на React. Я спеціалізуюсь на створенні веб-інтерфейсів за допомогою Next.js, React та JavaScript. Можу створювати прості макети з нуля та втілювати дизайн у життя чистим, функціональним кодом. Мій фокус — надання зручних для користувача рішень і постійний розвиток навичок у сучасних фронтенд-технологіях.")
+            } else if(inputValue === "get email"){
+              addHistory(APP.EMAIL)
+            } else{
+              addHistory(lang === "en" ? "Invalid command. Use help to view commands" : "Невідома команда. Використовуйте help щоб подивитись усі команди")
+            }
+            inputRef.current.value = ""
           }
         }
     
@@ -25,9 +81,9 @@ export default function DynamicHistory(){
       }, [])
     return (
         <div className={styles.history}>
-            {historyArray.map((el, index) => <Paragraph key={index}>{`@${nickname}: ${el}`}</Paragraph>)}
+            {historyArray.map((el, index) => el.includes("###") ? <Link key={index} href={el.replaceAll("###", "")} target="new blank">{el.replaceAll("###", "")}</Link> : <Paragraph key={index}>{el}</Paragraph>)}
                 <div className={styles.input__wrapper}>
-                    <p className={styles.input__name}>@{nickname}:</p>
+                    <p className={styles.input__name} style={{ animationDelay: `${10 * 0.7}s` }}>{nickname}:</p>
                     <input type="text" ref={inputRef} className={styles.input}/>
                 </div>
         </div>
