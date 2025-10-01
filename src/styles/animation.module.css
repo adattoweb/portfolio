@@ -1,6 +1,11 @@
     .slide{
         animation: slide .6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
     }
+    .text-fade{
+        animation: text-fade 0.5s linear both;
+        white-space: nowrap;
+        overflow: hidden;
+    }
     .delay01{
         animation-delay: .1s;
     }
@@ -40,5 +45,13 @@
         100% {
             opacity: 1;
             -webkit-transform: translateY(0px);
+        }
+    }
+    @keyframes text-fade{
+        0% {
+            width: 0px;
+        }
+        100% {
+            width: 300px;
         }
     }
