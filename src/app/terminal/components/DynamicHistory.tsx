@@ -4,12 +4,14 @@ import styles from "../page.module.css"
 import Paragraph from "./Paragraph"
 import { useState, useRef, useEffect } from "react"
 import posts from "@/data/posts.json"
-import { APP } from "@/constants/constants"
+import { APP, ROUTES } from "@/constants/constants"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 const nickname:string = "user"
 
 export default function DynamicHistory(){
+    const router = useRouter()
     const lang = getCookie("lang") ?? "en"
     const inputRef = useRef<HTMLInputElement>(null)
     const [historyArray, setHistoryArray] = useState<string[]>([])
@@ -30,7 +32,9 @@ export default function DynamicHistory(){
               addHistory(lang === "en" ? "portfolio [name] - get project info" : "portfolio [назва] - отримати опис проєкту")
               addHistory(lang === "en" ? "get bio - get biography" : "get bio - отримати біографію")
               addHistory(lang === "en" ? "get email - get email address" : "get email - отримати пошту")
-              addHistory(lang === "en" ? "clear - clear the terminal" : "clear - очистити термінал")             
+              addHistory(lang === "en" ? "clear - clear the terminal" : "clear - очистити термінал")
+              addHistory(lang === "en" ? "home - return to the home page" : "home - повернутися на головну сторінку")
+              addHistory(lang === "en" ? "back - return to the previous page" : "back - повернутися на попередню сторінку")
             }else if(inputValue === "portfolio"){
               addHistory(lang === "en" ? "Usage: portfolio [name]" : "Використання: portfolio [назва]")
               const getText = (name: string) => `${name.toUpperCase()} - ${lang === "en" ? findProject(name.toLowerCase())?.description : findProject(name.toLowerCase())?.descriptionua}`
@@ -68,6 +72,10 @@ export default function DynamicHistory(){
               addHistory(APP.EMAIL)
             } else if(inputValue === ""){
               // просто пропускаємо цей випадок
+            } else if(inputValue === "home"){
+              router.push(ROUTES.ABOUT)
+            } else if(inputValue === "back"){
+              router.back()
             }else{
               addHistory(lang === "en" ? "Invalid command. Use help to view commands" : "Невідома команда. Використовуйте help щоб подивитись усі команди")
             }
