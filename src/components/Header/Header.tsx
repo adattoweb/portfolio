@@ -15,6 +15,7 @@ export default function Header(){
             <Link href={ROUTES.ABOUT} className={styles.name}>
                 <h1 className={`${styles.name__header}`}>{APP.NAME}</h1>
             </Link>
+            <Link href={ROUTES.TERMINAL} className={styles.terminal}>Terminal</Link>
         </header>
     )
 }

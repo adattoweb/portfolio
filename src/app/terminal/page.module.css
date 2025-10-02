@@ -91,6 +91,26 @@
         width: 300px;
     }
 }
+@media (max-width: 800px) {
+    @keyframes loading-fade {
+      0% {
+        width: 0;
+      }
+      100% {
+        width: 250px;
+      }
+    }
+}
+@media (max-width: 600px) {
+    @keyframes loading-fade {
+      0% {
+        width: 0;
+      }
+      100% {
+        width: 200px;
+      }
+    }
+  }
 .text-fade{
     animation: text-fade 0.5s linear both;
     white-space: nowrap;
@@ -112,6 +132,16 @@
         width: 400px;
     }
 }
+@media (max-width: 500px) {
+    @keyframes text-fade{
+        0% {
+            width: 0px;
+        }
+        100% {
+            width: 350px;
+        }
+    }
+  }
 
 @media screen and (max-width: 800px) {
     .wrapper{
@@ -125,7 +155,6 @@
         font-size: 20px;
     }
     .loading{
-        width: 250px !important;
         height: 25px;
     }
     .loading__item{
@@ -139,9 +168,6 @@
     }
     .history-p{
         font-size: 18px;
-    }
-    .loading{
-        width: 200px !important;
     }
     .loading__item{
         min-width: 10px;
