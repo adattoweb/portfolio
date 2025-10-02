@@ -23,9 +23,9 @@ export default function DynamicHistory(){
         function handleKeyDown(event: KeyboardEvent) {
           if (event.key === "Enter" && inputRef.current) {
             const inputValue = inputRef.current.value.toLowerCase().trim();
-            addHistory(`${nickname}: ${inputRef.current.value}`.toLowerCase())
+            if(inputValue !== "") addHistory(`${nickname}: ${inputRef.current.value}`.toLowerCase())
             if(inputValue === "help"){
-              addHistory("------------------------------------------------------------------------------------")
+              addHistory("---------------")
               addHistory(lang === "en" ? "portfolio - list of projects" : "portfolio - список проєктів")
               addHistory(lang === "en" ? "portfolio [name] - get project info" : "portfolio [назва] - отримати опис проєкту")
               addHistory(lang === "en" ? "get bio - get biography" : "get bio - отримати біографію")
@@ -34,7 +34,7 @@ export default function DynamicHistory(){
             }else if(inputValue === "portfolio"){
               addHistory(lang === "en" ? "Usage: portfolio [name]" : "Використання: portfolio [назва]")
               const getText = (name: string) => `${name.toUpperCase()} - ${lang === "en" ? findProject(name.toLowerCase())?.description : findProject(name.toLowerCase())?.descriptionua}`
-              addHistory("------------------------------------------------------------------------------------")  
+              addHistory("---------------")  
               addHistory(getText("magma"))
               addHistory(getText("neoword"))
               addHistory(getText("poemus"))
@@ -44,7 +44,7 @@ export default function DynamicHistory(){
               const projectName = inputValue.split(" ")[1]
               const project = findProject(projectName)
               if(project !== undefined){
-                addHistory("------------------------------------------------------------------------------------") 
+                addHistory("---------------") 
                 const content = lang === "en" ? project?.content : project?.contentua
                 for(let i = 0; i < content!.length; i++){
                   addHistory(content![i])
@@ -66,7 +66,9 @@ export default function DynamicHistory(){
                 : "Я — adattoweb, фронтенд-розробник з України з 1 роком досвіду в розробці на React. Я спеціалізуюсь на створенні веб-інтерфейсів за допомогою Next.js, React та JavaScript. Можу створювати прості макети з нуля та втілювати дизайн у життя чистим, функціональним кодом. Мій фокус — надання зручних для користувача рішень і постійний розвиток навичок у сучасних фронтенд-технологіях.")
             } else if(inputValue === "get email"){
               addHistory(APP.EMAIL)
-            } else{
+            } else if(inputValue === ""){
+              // просто пропускаємо цей випадок
+            }else{
               addHistory(lang === "en" ? "Invalid command. Use help to view commands" : "Невідома команда. Використовуйте help щоб подивитись усі команди")
             }
             inputRef.current.value = ""

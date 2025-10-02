@@ -12,6 +12,7 @@
     box-sizing: border-box;
     font-size: 18px;
     gap: 40px;
+    word-wrap: break-word;
 }
 .wrapper a{
     display: block;
@@ -109,5 +110,48 @@
     }
     100% {
         width: 400px;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .wrapper{
+        font-size: 16px;
+        gap: 30px;
+    }
+    .input__name, .input{
+        font-size: 16px;
+    }
+    .history-p{
+        font-size: 20px;
+    }
+    .loading{
+        width: 250px !important;
+        height: 25px;
+    }
+    .loading__item{
+        min-width: 12.5px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .wrapper{
+        font-size: 14px;
+        gap: 25px;
+    }
+    .history-p{
+        font-size: 18px;
+    }
+    .loading{
+        width: 200px !important;
+    }
+    .loading__item{
+        min-width: 10px;
+    }
+    .input__name, .input{
+        font-size: 14px;
+    }
+}
+@media screen and (max-width: 400px) {
+    .history-p{
+        font-size: 16px;
     }
 }
