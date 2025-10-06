@@ -5,11 +5,16 @@ import Preview from "./components/Preview/Preview"
 
 import styles from "./page.module.css"
 
-export default function Container() {
+interface ContainterProps {
+    searchParams: { lang: string }
+}
+
+export default function Container({ searchParams }:ContainterProps) {
+    const lang = searchParams.lang ?? "en"
     return (
         <div className={styles.page}>
             <AppModal/>
-            <Preview />
+            <Preview lang={lang}/>
             <Gallery />
             <Info />
         </div>

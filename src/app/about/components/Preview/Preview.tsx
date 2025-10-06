@@ -2,11 +2,12 @@ import styles from "./Preview.module.css"
 import animateStyles from "@/styles/animation.module.css"
 import Link from "next/link";
 import { APP } from "@/constants/constants";
-import { cookies } from "next/headers";
 
-export default async function Preview(){
-  const cookieStore = await cookies()
-  const lang = cookieStore.get('lang')?.value
+interface PreviewProps {
+  lang: string
+}
+
+export default async function Preview({ lang }:PreviewProps){
     return (
       <div className={styles.wrapper}>
         <div className={styles.preview}>
