@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { ROUTES } from './constants/constants'
 
 const locales = ['en', 'uk']
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (pathname.startsWith('/_next') || pathname.includes('/api') || pathname.includes('.')) return NextResponse.next()
+  if (pathname.startsWith('/_next') || pathname.includes('/api') || pathname.includes('.') || pathname === ROUTES.HOME) return NextResponse.next()
 
   const hasLocale = locales.some(locale => pathname.startsWith(`/${locale}`))
   if (hasLocale) return NextResponse.next()

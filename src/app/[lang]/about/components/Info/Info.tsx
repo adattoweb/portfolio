@@ -2,12 +2,14 @@
 
 import styles from "./Info.module.css"
 import { APP } from "@/constants/constants"
-import { getCookie } from "@/utils/aCookies"
 import { motion } from "framer-motion"
 import { useRef } from "react"
 
-export default function Info(){
-    const lang = getCookie("lang") ?? "en"
+interface InfoProps {
+    lang: string
+}
+
+export default function Info({ lang }:InfoProps){
     const copyRef = useRef<HTMLSpanElement>(null)
     let isCopied = false
     function About(){

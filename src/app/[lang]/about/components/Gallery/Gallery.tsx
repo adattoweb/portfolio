@@ -7,20 +7,25 @@ import Image from "next/image"
 import posts from "@/data/posts.json"
 import { ROUTES } from "@/constants/constants";
 
+interface GalleryProps{
+    lang: string
+}
+
 interface ItemProps {
     id: string;
     name: string;
     src: string;
 }
 
-export default function Gallery(){
+export default function Gallery({ lang }:GalleryProps){
+    console.log(lang)
     const mid = Math.ceil(posts.length / 2)
     const firstSlice = posts.slice(0, mid)
     const secondSlice = posts.slice(mid, posts.length)
     function GalleryItem({id, name, src}:ItemProps){
         return (
             <motion.div initial={{translateY: 100, opacity: 0}} transition={{ duration: 0.8, type: "spring", stiffness: 100, damping: 15, ease: "easeInOut", delay: 0.2}} whileInView={{translateY: 0, opacity: 1}} viewport={{once: true}}>
-                <Link href={ROUTES.POSTS.BYID(id)} className={styles.item} draggable={false}>
+                <Link href={`/${lang}/${ROUTES.POSTS.BYID(id)}`} className={styles.item} draggable={false}>
                     <motion.div className={styles.image__wrapper} whileHover={{ scale: 0.95 }} transition={{ duration: 0.4, type: "spring", stiffness: 100, damping: 15, ease: "easeInOut" }}>
                         <Image className={styles.image} width={500} height={500} src={src} alt={`${name} image`} draggable={false} />
                     </motion.div>

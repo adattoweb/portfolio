@@ -6,17 +6,19 @@ import Preview from "./components/Preview/Preview"
 import styles from "./page.module.css"
 
 interface ContainterProps {
-    searchParams: { lang: string }
+    params: {
+        lang: string
+    }
 }
 
-export default function Container({ searchParams }:ContainterProps) {
-    const lang = searchParams.lang ?? "en"
+export default function Container({ params }:ContainterProps) {
+    const lang = params.lang
     return (
         <div className={styles.page}>
             <AppModal/>
             <Preview lang={lang}/>
-            <Gallery />
-            <Info />
+            <Gallery lang={lang}/>
+            <Info lang={lang}/>
         </div>
     )
 }

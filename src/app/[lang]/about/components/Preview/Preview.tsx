@@ -7,7 +7,7 @@ interface PreviewProps {
   lang: string
 }
 
-export default async function Preview({ lang }:PreviewProps){
+export default function Preview({ lang }:PreviewProps){
     return (
       <div className={styles.wrapper}>
         <div className={styles.preview}>

@@ -1,14 +1,18 @@
-import posts from "../../../data/posts.json"
-import galleryStyles from "@/app/about/components/Gallery/Gallery.module.css"
+import posts from "../../../../data/posts.json"
+import galleryStyles from "@/app/[lang]/about/components/Gallery/Gallery.module.css"
 import animateStyles from "@/styles/animation.module.css"
 import styles from "./page.module.css"
 import Image from "next/image"
 
-import { cookies } from "next/headers"
+interface PostProps {
+  params: {
+    id: string
+    lang: string
+  }
+}
 
-export default async function PostPage({ params }: { params: { id: string } }) {
-  const cookieStore = await cookies()
-  const lang = cookieStore.get('lang')?.value
+export default function PostPage({ params }:PostProps) {
+  const lang = params.lang
 
   const post = posts.find(p => p.id === params.id)
 

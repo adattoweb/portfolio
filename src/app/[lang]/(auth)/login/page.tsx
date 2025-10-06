@@ -2,16 +2,21 @@
 
 import styles from "./page.module.css"
 import animateStyles from "@/styles/animation.module.css"
-import { getCookie } from "@/utils/aCookies"
 import { SubmitHandler, useForm } from "react-hook-form"
+
+interface LoginProps {
+    params: {
+        lang: string
+    }
+}
 
 interface IForm {
     "username": string
     "password": string
 }
 
-export default function Login() {
-    const lang = getCookie("lang") ?? "en"
+export default function Login({ params }:LoginProps) {
+    const lang = params.lang
     const { register, handleSubmit, formState } = useForm<IForm>({
         mode: 'onChange', // коли буде відображатись помилка, зазвичай при натисненні на кнопку
     })

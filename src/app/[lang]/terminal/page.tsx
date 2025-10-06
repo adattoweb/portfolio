@@ -1,20 +1,23 @@
 "use client"
 
-import { getCookie } from "@/utils/aCookies"
-import AnimatedBlock from "../components/LoadScreen/AnimatedBlock"
 import styles from "./page.module.css"
 
 import Paragraph from "./components/Paragraph"
 import DynamicHistory from "./components/DynamicHistory"
 import LoadingBar from "./components/LoadingBar"
 
-export default function Terminal(){
-    const lang = getCookie("lang") ?? "en"
+interface TerminalProps {
+    params: {
+        lang: string
+    }
+}
+
+export default function Terminal({ params }:TerminalProps){
+    const lang = params.lang
     const delay = 0.7
 
     return (
         <div className={styles.page}>
-            {/* <AnimatedBlock className={styles.block}/> */}
             <div className={`${styles.wrapper} wrapper`}>
                 <div className={styles.intro}>
                     <Paragraph style={{ animationDelay: `${0 * delay}s` }} className={`${styles['history-p']} ${styles['text-fade']}`}>{lang === "en" ? "SYSTEM BOOTING..." : "ЗАПУСК СИСТЕМИ..."}</Paragraph>

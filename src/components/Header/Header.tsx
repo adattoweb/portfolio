@@ -9,13 +9,14 @@ import { usePathname } from "next/navigation"
 
 export default function Header(){
     const pathname = usePathname()
+    const lang = pathname.split("/")[1]
     if(ROUTESWITHOUTNAVIGATION.includes(pathname)) return
     return (
         <header className={`${styles.header} ${animateStyles.slide}`}>
-            <Link href={ROUTES.ABOUT} className={styles.name}>
+            <Link href={`/${lang}/${ROUTES.ABOUT}`} className={styles.name}>
                 <h1 className={`${styles.name__header}`}>{APP.NAME}</h1>
             </Link>
-            <Link href={ROUTES.TERMINAL} className={styles.terminal}>Terminal</Link>
+            <Link href={`/${lang}/${ROUTES.TERMINAL}`} className={styles.terminal}>Terminal</Link>
         </header>
     )
 }
