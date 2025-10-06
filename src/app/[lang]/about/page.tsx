@@ -1,4 +1,4 @@
-import AppModal from "./components/AppModal/AppModal"
+import AppModal from "./components/AppModal [DU]/AppModal"
 import Gallery from "./components/Gallery/Gallery"
 import Info from "./components/Info/Info"
 import Preview from "./components/Preview/Preview"
