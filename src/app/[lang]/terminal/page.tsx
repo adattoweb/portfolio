@@ -6,14 +6,18 @@ import Paragraph from "./components/Paragraph"
 import DynamicHistory from "./components/DynamicHistory"
 import LoadingBar from "./components/LoadingBar"
 
-interface TerminalProps {
-    params: {
-        lang: string
+import * as React from "react"
+
+interface TerminalParams {
+    lang: string;
     }
-}
+      
+    interface TerminalProps {
+    params: Promise<TerminalParams>;
+    }
 
 export default function Terminal({ params }:TerminalProps){
-    const lang = params.lang
+    const { lang } = React.use(params);
     const delay = 0.7
 
     return (

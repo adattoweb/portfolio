@@ -4,10 +4,14 @@ import styles from "./page.module.css"
 import animateStyles from "@/styles/animation.module.css"
 import { SubmitHandler, useForm } from "react-hook-form"
 
+import * as React from "react"
+
+interface LoginParams {
+lang: string;
+}
+  
 interface LoginProps {
-    params: {
-        lang: string
-    }
+params: Promise<LoginParams>;
 }
 
 interface IForm {
@@ -16,7 +20,7 @@ interface IForm {
 }
 
 export default function Login({ params }:LoginProps) {
-    const lang = params.lang
+    const { lang } = React.use(params);
     const { register, handleSubmit, formState } = useForm<IForm>({
         mode: 'onChange', // коли буде відображатись помилка, зазвичай при натисненні на кнопку
     })
