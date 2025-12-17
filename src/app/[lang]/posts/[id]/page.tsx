@@ -1,4 +1,4 @@
-import posts from "../../../../data/posts.json"
+import posts from "@/data/posts.json"
 import galleryStyles from "@/app/[lang]/about/components/Gallery/Gallery.module.css"
 import animateStyles from "@/styles/animation.module.css"
 import styles from "./page.module.css"
