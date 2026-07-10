@@ -2,14 +2,20 @@
 
 import styles from "./LoadScreen.module.css"
 import Link from "next/link"
-import { APP, ROUTES } from "@/constants/constants"
+import { ROUTES } from "@/constants/constants"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { useRef } from "react"
 
-export default function LoadScreen(){
+interface ScreenProps {
+    title: string
+    text?: string
+    buttonText: string
+}
+
+export default function LoadScreen({ title, text, buttonText }:ScreenProps){
     const blockRef = useRef<HTMLDivElement | null>(null)
-    const nameRef = useRef<HTMLHeadingElement | null>(null)
+    const contentRef = useRef<HTMLHeadingElement | null>(null)
     const buttonRef = useRef<HTMLAnchorElement | null>(null)
 
     useGSAP(() => {
@@ -33,7 +39,7 @@ export default function LoadScreen(){
             ease: "power1.inOut",
         }, "+=0.25")
     
-        tl.from(nameRef.current, {
+        tl.from(contentRef.current, {
             x: -50,
             opacity: 0,
             duration: 0.5,
@@ -43,9 +49,9 @@ export default function LoadScreen(){
         tl.from(buttonRef.current, {
             y: -50,
             opacity: 0,
-            duration: 0.4,
+            duration: 0.5,
             ease: "power2.out",
-        }, "-=0.2");
+        }, "-=0.25");
 
         const rtl = gsap.timeline({
             repeat: -1,
@@ -77,9 +83,12 @@ export default function LoadScreen(){
         <section className={styles.screen}>
             <div className={styles.header}>
                 <div ref={blockRef} className={styles.block}></div>
-                <h1 ref={nameRef} className={styles.name}>{APP.NAME}</h1>
+                <div ref={contentRef} className={styles.content}>
+                    <h1 className={styles.name}>{title}</h1>
+                    {text !== undefined && <p className={styles.text}>{text}</p>}
+                </div>
             </div>
-            <Link ref={buttonRef} href={ROUTES.ABOUT} className={styles.button}>Enter</Link>
+            <Link ref={buttonRef} href={ROUTES.ABOUT} className={styles.button}>{buttonText}</Link>
         </section>
     )
 }
