@@ -92,15 +92,22 @@ export default function LoadScreen({ title, text, buttonText }: ScreenProps) {
       tl.add(rtl)
    })
    return (
-      <section className={styles.screen}>
-         <div className={styles.header}>
-            <div ref={blockRef} className={styles.block}></div>
-            <div ref={contentRef} className={styles.content}>
-               <h1 className={styles.name}>{title}</h1>
-               {text !== undefined && <p className={styles.text}>{text}</p>}
+      <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+         <div className="flex items-center gap-5 max-112.5:gap-3.75">
+            <div
+               ref={blockRef}
+               className="w-17.5 h-17.5 bg-[#FEF62A] -translate-y-12.5 opacity-0 max-200:w-15 max-200:h-15 max-87.5:w-11.25 max-87.5:h-11.25"
+            ></div>
+            <div ref={contentRef} className="-translate-x-12.5 opacity-0">
+               <h1 className="font-semibold text-4xl text-[#FEF62A] max-200:text-[30px] max-87.5:text-2xl">{title}</h1>
+               {text !== undefined && <p className="font-semibold text-base text-[#FEF62A] max-200:text-sm">{text}</p>}
             </div>
          </div>
-         <Link ref={buttonRef} href={ROUTES.ABOUT} className={styles.button}>
+         <Link
+            ref={buttonRef}
+            href={ROUTES.ABOUT}
+            className="w-full border-2 border-white flex justify-center items-center font-semibold text-xl mt-5 text-white py-1.25 px-0 cursor-pointer transition-[background-color,border-color] duration-200 ease-in-out select-none -translate-y-12.5 opacity-0 hover:bg-white hover:text-black! max-200:text-lg max-87.5:text-base"
+         >
             {buttonText}
          </Link>
       </section>
