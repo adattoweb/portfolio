@@ -16,6 +16,12 @@
     width: 70px;
     height: 70px;
     background: #FEF62A;
+    transform: translateY(-50px);
+    opacity: 0;
+}
+.content {
+    transform: translateX(-50px);
+    opacity: 0;
 }
 .name, .text{
     font-weight: 600;
@@ -39,6 +45,8 @@
     cursor: pointer;
     transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
     user-select: none;
+    transform: translateY(-50px);
+    opacity: 0;
 }
 .button:hover{
     background-color: #fff;
