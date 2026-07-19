@@ -1,184 +1,187 @@
-.page{
-    min-height: 100vh;
-    left: 0;
+.page {
+   min-height: 100vh;
+   left: 0;
 }
-.wrapper{
-    display: flex;
-    flex-direction: column;
-    color: #fff;
-    padding: 100px 0px;
-    box-sizing: border-box;
-    font-size: 18px;
-    gap: 40px;
-    word-wrap: break-word;
+.wrapper {
+   display: flex;
+   flex-direction: column;
+   color: #fff;
+   padding: 100px 0px;
+   box-sizing: border-box;
+   font-size: 18px;
+   gap: 40px;
+   word-wrap: break-word;
 }
-.wrapper a{
-    display: block;
-    color: #FEF62A;
-    transition: 0.15s ease all;
+.wrapper a {
+   display: block;
+   color: #fef62a;
+   transition: 0.15s ease all;
 }
-.wrapper a:hover{
-    color: #d8d327;
+.wrapper a:hover {
+   color: #d8d327;
 }
-.intro{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.intro {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
 }
 
-.history-p{
-    font-size: 22px;
-    font-weight: 600;
-    user-select: none;
+.history-p {
+   font-size: 22px;
+   font-weight: 600;
+   user-select: none;
 }
-.input__wrapper{
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    margin-top: 10px;
+.input__wrapper {
+   display: flex;
+   gap: 5px;
+   align-items: center;
+   margin-top: 10px;
 }
-.input__name{
-    color: #FEF62A;
-    font-weight: 600;
-    font-size: 18px;
-    animation: fade-in 0.3s linear both;
+.input__name {
+   color: #fef62a;
+   font-weight: 600;
+   font-size: 18px;
+   animation: fade-in 0.3s linear both;
 }
-.input{
-    background-color: transparent;
-    outline: none;
-    border: none;
-    color: #fff;
-    width: 100%;
-    font-size: 18px;
+.input {
+   background-color: transparent;
+   outline: none;
+   border: none;
+   color: #fff;
+   width: 100%;
+   font-size: 18px;
 }
-.block{
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    left: 40px;
-    top: 40px;
+.block {
+   position: absolute;
+   width: 40px;
+   height: 40px;
+   left: 40px;
+   top: 40px;
 }
-.loading{
-    width: 300px;
-    background-color: #FEF62A;
-    animation: loading-fade 0.4s linear both;
-    height: 30px;
-    display: flex;
+.loading {
+   width: 300px;
+   background-color: #fef62a;
+   animation: loading-fade 0.4s linear both;
+   height: 30px;
+   display: flex;
+   overflow: hidden;
 }
-.loading__item{
-    min-width: 15px; /* 5% */
-    border: 1px solid #080808;
+.loading__item {
+   min-width: 15px; /* 5% */
+   border-right: 1px solid #080808;
 }
-.margin-bottom{
-    margin-bottom: 40px;
+.margin-bottom {
+   margin-bottom: 40px;
 }
-.margin-top{
-    margin-top: 10px;
+.margin-top {
+   margin-top: 10px;
 }
-.yellow{
-    color: #FEF62A;
+.yellow {
+   color: #fef62a;
 }
-@keyframes loading-fade{
-    0% {
-        width: 0px;
-    }
-    90% {
-        width: 150px;
-    }
-    100%{
-        width: 300px;
-    }
+@keyframes loading-fade {
+   0% {
+      width: 0px;
+   }
+   90% {
+      width: 150px;
+   }
+   100% {
+      width: 300px;
+   }
 }
 @media (max-width: 800px) {
-    @keyframes loading-fade {
+   @keyframes loading-fade {
       0% {
-        width: 0;
+         width: 0;
       }
       100% {
-        width: 250px;
+         width: 250px;
       }
-    }
+   }
 }
 @media (max-width: 600px) {
-    @keyframes loading-fade {
+   @keyframes loading-fade {
       0% {
-        width: 0;
+         width: 0;
       }
       100% {
-        width: 200px;
+         width: 200px;
       }
-    }
-  }
-.text-fade{
-    animation: text-fade 0.5s linear both;
-    white-space: nowrap;
-    overflow: hidden;
+   }
 }
-@keyframes fade-in{
-    0%{
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
+.text-fade {
+   animation: text-fade 0.5s linear both;
+   white-space: nowrap;
+   overflow: hidden;
 }
-@keyframes text-fade{
-    0% {
-        width: 0px;
-    }
-    100% {
-        width: 400px;
-    }
+@keyframes fade-in {
+   0% {
+      opacity: 0;
+   }
+   100% {
+      opacity: 1;
+   }
+}
+@keyframes text-fade {
+   0% {
+      width: 0px;
+   }
+   100% {
+      width: 400px;
+   }
 }
 @media (max-width: 500px) {
-    @keyframes text-fade{
-        0% {
-            width: 0px;
-        }
-        100% {
-            width: 350px;
-        }
-    }
-  }
+   @keyframes text-fade {
+      0% {
+         width: 0px;
+      }
+      100% {
+         width: 350px;
+      }
+   }
+}
 
 @media screen and (max-width: 800px) {
-    .wrapper{
-        font-size: 16px;
-        gap: 30px;
-    }
-    .input__name, .input{
-        font-size: 16px;
-    }
-    .history-p{
-        font-size: 20px;
-    }
-    .loading{
-        height: 25px;
-    }
-    .loading__item{
-        min-width: 12.5px;
-    }
+   .wrapper {
+      font-size: 16px;
+      gap: 30px;
+   }
+   .input__name,
+   .input {
+      font-size: 16px;
+   }
+   .history-p {
+      font-size: 20px;
+   }
+   .loading {
+      height: 25px;
+   }
+   .loading__item {
+      min-width: 12.5px;
+   }
 }
 @media screen and (max-width: 600px) {
-    .wrapper{
-        font-size: 14px;
-        gap: 25px;
-    }
-    .history-p{
-        font-size: 18px;
-    }
-    .loading__item{
-        min-width: 10px;
-    }
-    .input__name, .input{
-        font-size: 14px;
-    }
-    .margin-bottom{
-        margin-bottom: 30px;
-    }
+   .wrapper {
+      font-size: 14px;
+      gap: 25px;
+   }
+   .history-p {
+      font-size: 18px;
+   }
+   .loading__item {
+      min-width: 10px;
+   }
+   .input__name,
+   .input {
+      font-size: 14px;
+   }
+   .margin-bottom {
+      margin-bottom: 30px;
+   }
 }
 @media screen and (max-width: 400px) {
-    .history-p{
-        font-size: 16px;
-    }
+   .history-p {
+      font-size: 16px;
+   }
 }

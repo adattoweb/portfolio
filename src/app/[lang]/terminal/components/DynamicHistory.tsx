@@ -8,7 +8,7 @@ import { ROUTES } from "@/constants/routes"
 import { APP } from "@/constants/app"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { lang } from "@/app/types/global.types"
+import { lang } from "@/types/global.types"
 
 const nickname: string = "user"
 
