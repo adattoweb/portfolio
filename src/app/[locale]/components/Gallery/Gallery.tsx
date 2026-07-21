@@ -2,10 +2,11 @@
 
 import styles from "./Gallery.module.css"
 import { motion } from "framer-motion"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import Image from "next/image"
 import { projects } from "@/data/projects"
 import { ROUTES } from "@/constants/routes"
+import { useTranslations } from "next-intl"
 
 interface ItemProps {
    id: string
@@ -14,6 +15,8 @@ interface ItemProps {
 }
 
 export default function Gallery() {
+   const t = useTranslations("main")
+   const g = useTranslations("general")
    const mid = Math.ceil(projects.length / 2)
    const firstSlice = projects.slice(0, mid)
    const secondSlice = projects.slice(mid, projects.length)
@@ -36,7 +39,7 @@ export default function Gallery() {
                      width={500}
                      height={500}
                      src={src}
-                     alt={`${name} image`}
+                     alt={`${name} ${g("image")}`}
                      draggable={false}
                   />
                </motion.div>
@@ -54,8 +57,8 @@ export default function Gallery() {
             whileInView={{ translateY: 0, opacity: 1 }}
             viewport={{ once: true }}
          >
-            <h2 className={styles.header}>Frontend Developer.</h2>
-            <h2 className={styles.header}>Next. React. JavaScript.</h2>
+            <h2 className={styles.header}>{t("gallery.headerFirst")}</h2>
+            <h2 className={styles.header}>{t("gallery.headerSecond")}</h2>
          </motion.div>
          <div className={styles.columns}>
             <div className={styles.column}>

@@ -1,0 +1,109 @@
+{
+   "general": {
+      "image": "immagine",
+      "bio": "Sono adattoweb, uno sviluppatore frontend originario dell'Ucraina con 1 anno di esperienza nello sviluppo React. Sono specializzato nella creazione di interfacce web con Next.js, React e JavaScript. Sono in grado di creare layout semplici da zero e dare vita ai design con codice pulito e funzionale. Il mio obiettivo è offrire soluzioni intuitive per l'utente, continuando a crescere nelle tecnologie frontend moderne."
+   },
+   "main": {
+      "footer": {
+         "version": "V 1.0",
+         "linkedin": "LINKEDIN",
+         "github": "GITHUB",
+         "info": "INFO",
+         "contact": "CONTATTI"
+      },
+      "info": {
+         "about": {
+            "header": "Chi sono"
+         },
+         "email": {
+            "getInTouch": "Contattami",
+            "clickToCopy": "Clicca per copiare",
+            "copied": "Copiato"
+         }
+      },
+      "gallery": {
+         "headerFirst": "Sviluppatore Frontend.",
+         "headerSecond": "Next. React. JavaScript."
+      }
+   },
+   "terminal": {
+      "intro": {
+         "systemBooting": "AVVIO DEL SISTEMA...",
+         "accessTerminal": "ACCESSO AL TERMINALE...",
+         "protocol": "PROTOCOLLO: AUTH-01",
+         "initializingConnection": "INIZIALIZZAZIONE CONNESSIONE...",
+         "verifyingUser": "VERIFICA UTENTE...",
+         "user": "UTENTE:",
+         "unknown": "SCONOSCIUTO",
+         "terminalAccess": "ACCESSO AL TERMINALE:",
+         "approved": "APPROVATO",
+         "navigationHelp": "AIUTO NAVIGAZIONE:"
+      },
+      "history": {
+         "help": {
+            "portfolioList": "portfolio - elenco dei progetti",
+            "portfolioInfo": "portfolio [nome] - info sul progetto",
+            "getBio": "get bio - ottieni la biografia",
+            "getEmail": "get email - ottieni l'indirizzo email",
+            "clear": "clear - pulisci il terminale",
+            "home": "home - torna alla home page",
+            "back": "back - torna alla pagina precedente"
+         },
+         "portfolioUsage": "Uso: portfolio [nome]",
+         "unknownProject": "Progetto sconosciuto",
+         "invalidCommand": "Comando non valido. Usa help per vedere tutti i comandi"
+      }
+   },
+   "projects": {
+      "notFound": "Post non trovato",
+      "poemus": {
+         "description": "un progetto web per memorizzare poesie",
+         "content": [
+            "Poemus è un progetto creato dallo sviluppatore ucraino adattoweb con l'obiettivo di rendere la memorizzazione delle poesie più semplice ed efficace.",
+            "Trasforma l'apprendimento della poesia in un'esperienza interattiva, aiutando gli utenti a memorizzare i versi più velocemente e a trattenerli più a lungo.",
+            "Dopo aver inserito una poesia e scelto una modalità di allenamento, gli utenti possono esercitarsi nel modo che preferiscono — ricostruendo il testo riga per riga, componendolo come un puzzle o lavorando parola per parola.",
+            "Funzioni opzionali come suggerimenti, timer e la possibilità di iniziare da una riga specifica offrono ulteriore flessibilità.",
+            "Una pagina cronologia integrata permette di rivedere le poesie già studiate e monitorare i progressi.",
+            "Con Poemus, memorizzare la poesia diventa coinvolgente, strutturato e davvero piacevole."
+         ]
+      },
+      "bloodcraft": {
+         "description": "sito web per un server Minecraft",
+         "content": [
+            "BloodCraft è il sito ufficiale del server Minecraft BloodCraft, pensato per dare ai giocatori accesso rapido a tutte le informazioni e risorse essenziali del server in un unico posto.",
+            "Realizzato su WordPress, il sito include pagine chiave come Home, Regole, News, Eventi e Galleria, ciascuna pensata per la community.",
+            "Il layout è pulito e intuitivo, permettendo ai visitatori di muoversi facilmente tra le sezioni e trovare senza sforzo ciò che cercano.",
+            "Elementi extra come contenuti interattivi, media incorporati e link utili arricchiscono l'esperienza di navigazione.",
+            "Tutte le pagine sono completamente ottimizzate per mobile, garantendo una visualizzazione fluida su smartphone e tablet.",
+            "Il sito BloodCraft funge da hub centrale dove i giocatori possono restare aggiornati sulle news del server, partecipare agli eventi e interagire con la community."
+         ]
+      },
+      "terrarium": {
+         "description": "sito web per un server Minecraft",
+         "content": [
+            "Terrarium è il sito del server Minecraft Terrarium Worlds, creato per riunire in un unico posto tutte le informazioni e risorse essenziali per i giocatori.",
+            "Realizzato su WordPress, il sito include diverse pagine principali: Home, Regole, Shop, Il progetto e Wiki.",
+            "Il layout organizzato permette ai visitatori di muoversi facilmente tra le sezioni e trovare rapidamente ciò che cercano.",
+            "Extra come elementi interattivi, guide incorporate e link rapidi completano l'esperienza.",
+            "Il sito Terrarium Worlds unisce funzionalità ed estetica, fungendo da hub centrale per la community del server.",
+            "Tutte le pagine sono completamente responsive, per una navigazione fluida su smartphone e tablet."
+         ]
+      },
+      "magma": {
+         "description": "progetto web per il monitoraggio del tempo",
+         "content": [
+            "Magma è un'applicazione web pensata per aiutarti a monitorare e pianificare il tuo tempo nel dettaglio. Il suo punto di forza principale è l'affidabilità e la sicurezza, poiché tutti i tuoi dati restano salvati localmente nella cache del browser. Puoi personalizzare completamente l'app secondo le tue preferenze, passando dal tema chiaro a quello scuro, cambiando l'immagine di sfondo e creando uno spazio di lavoro che ti rispecchi.",
+            "Con Magma puoi creare tracker per monitorare come impieghi il tuo tempo, visualizzare grafici per analizzare il tuo utilizzo personale del tempo e tenere traccia di abitudini positive e negative per migliorare la tua routine. Un comodo calendario ti aiuta a pianificare le giornate in modo efficiente, e le impostazioni personalizzabili ti permettono di scegliere la lingua o il tema preferiti.",
+            "Il progetto è costruito con tecnologie web moderne, tra cui React per un'interfaccia reattiva e interattiva e React Router per una navigazione fluida e dinamica tra le pagine. Magma rende la gestione del tempo coinvolgente, strutturata e completamente sotto il tuo controllo."
+         ]
+      },
+      "neoword": {
+         "description": "dizionario online",
+         "content": [
+            "Neoword è un'alternativa leggera a un dizionario tradizionale. Permette agli utenti di creare i propri dizionari e aggiungervi parole.",
+            "Per esercitarsi, Neoword offre flashcard che permettono di selezionare le parole che si ricordano e quelle che non si ricordano, rendendo l'apprendimento più interattivo ed efficace.",
+            "Gli utenti possono anche personalizzare la propria esperienza scegliendo un colore d'accento, rendendo l'app più piacevole e visivamente accattivante."
+         ]
+      }
+   }
+}

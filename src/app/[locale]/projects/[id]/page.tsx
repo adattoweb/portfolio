@@ -3,26 +3,28 @@ import galleryStyles from "@/app/[lang]/about/components/Gallery/Gallery.module.
 import animateStyles from "@/styles/animation.module.css"
 import styles from "./page.module.css"
 import Image from "next/image"
+import { getTranslations } from "next-intl/server"
 
 interface ProjectProps {
    params: {
       id: string
-      lang: "en" | "ua"
    }
 }
 
-export default function projectPage({ params }: ProjectProps) {
-   const lang = params.lang
+export default async function projectPage({ params }: ProjectProps) {
+   const t = await getTranslations("projects")
 
    const project = projects.find(p => p.id === params.id)
 
-   if (!project) return <h1>Пост не знайдено</h1>
+   if (!project) return <h1>{t("notFound")}</h1>
 
    const mid = Math.ceil(project.images.length / 2)
    const firstSlice = project.images.slice(0, mid)
    const secondSlice = project.images.slice(mid, project.images.length)
-   console.log(firstSlice)
-   console.log(secondSlice)
+
+   const description = t(`${project.id}.description`)
+   const content = t.raw(`${project.id}.content`) as string[]
+
    function Project() {
       function ProjectImage({ src }: { src: string }) {
          return (
@@ -41,11 +43,9 @@ export default function projectPage({ params }: ProjectProps) {
       return (
          <div className={`${styles.project} content`}>
             <h1 className={`${styles.header} ${animateStyles.slide} ${animateStyles.delay01}`}>{project?.name}</h1>
-            <p className={`${styles.description} ${animateStyles.slide} ${animateStyles.delay02}`}>
-               {project?.description[lang]}
-            </p>
+            <p className={`${styles.description} ${animateStyles.slide} ${animateStyles.delay02}`}>{description}</p>
             <div className={`${styles.content} ${animateStyles.slide} ${animateStyles.delay03}`}>
-               {project?.content[lang].map((el, index) => (
+               {content.map((el, index) => (
                   <p key={index} className={styles.text}>
                      {el}
                   </p>

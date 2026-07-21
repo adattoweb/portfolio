@@ -5,7 +5,7 @@ import Beams from "@/components/Beams/Beams"
 import Grainient from "@/components/Grainient"
 import Silk from "@/components/Silk"
 import GradientText from "@/components/GradientText"
-import { PreviewFooter } from "./Footer"
+import { Footer } from "./Footer"
 import { APP } from "@/constants/app"
 
 export default function Preview() {
@@ -65,7 +65,7 @@ export default function Preview() {
                >
                   {APP.NAME}
                </GradientText>
-               <PreviewFooter />
+               <Footer />
             </div>
          </div>
       </div>

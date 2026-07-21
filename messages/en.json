@@ -1,0 +1,109 @@
+{
+   "general": {
+      "image": "image",
+      "bio": "I’m adattoweb, a frontend developer from Ukraine with 1 year of experience in React development. I specialize in building web interfaces using Next.js, React, and JavaScript. I can create simple layouts from scratch and bring designs to life with clean, functional code. My focus is on delivering user-friendly solutions while continually growing my skills in modern frontend technologies."
+   },
+   "main": {
+      "footer": {
+         "version": "V 1.0",
+         "linkedin": "LINKEDIN",
+         "github": "GITHUB",
+         "info": "INFO",
+         "contact": "CONTACT"
+      },
+      "info": {
+         "about": {
+            "header": "About me"
+         },
+         "email": {
+            "getInTouch": "Get in touch",
+            "clickToCopy": "Click to copy",
+            "copied": "Copied"
+         }
+      },
+      "gallery": {
+         "headerFirst": "Frontend Developer.",
+         "headerSecond": "Next. React. JavaScript."
+      }
+   },
+   "terminal": {
+      "intro": {
+         "systemBooting": "SYSTEM BOOTING...",
+         "accessTerminal": "ACCESS TERMINAL...",
+         "protocol": "PROTOCOL: AUTH-01",
+         "initializingConnection": "INITIALIZING CONNECTION...",
+         "verifyingUser": "VERIFYING USER...",
+         "user": "USER:",
+         "unknown": "UNKNOWN",
+         "terminalAccess": "TERMINAL ACCESS:",
+         "approved": "APPROVED",
+         "navigationHelp": "NAVIGATION HELP:"
+      },
+      "history": {
+         "help": {
+            "portfolioList": "portfolio - list of projects",
+            "portfolioInfo": "portfolio [name] - get project info",
+            "getBio": "get bio - get biography",
+            "getEmail": "get email - get email address",
+            "clear": "clear - clear the terminal",
+            "home": "home - return to the home page",
+            "back": "back - return to the previous page"
+         },
+         "portfolioUsage": "Usage: portfolio [name]",
+         "unknownProject": "Unknown project",
+         "invalidCommand": "Invalid command. Use help to view commands"
+      }
+   },
+   "projects": {
+      "notFound": "Post not found",
+      "poemus": {
+         "description": "a web project for memorizing poems",
+         "content": [
+            "Poemus is a project built by Ukrainian developer adattoweb to make memorizing poems easier and more effective.",
+            "It turns the process of learning poetry into an interactive experience, helping users pick up lines faster and hold onto them longer.",
+            "After entering a poem and picking a training mode, users can practice however suits them best — rebuilding the text line by line, piecing it together like a puzzle, or working word by word.",
+            "Optional extras like hints, timers, and the ability to start from a specific line add extra flexibility.",
+            "A built-in history page lets learners revisit poems they've already studied and track their progress.",
+            "With Poemus, memorizing poetry becomes engaging, structured, and genuinely enjoyable."
+         ]
+      },
+      "bloodcraft": {
+         "description": "website for a Minecraft server",
+         "content": [
+            "BloodCraft is the official website for the BloodCraft Minecraft server, built to give players quick access to all the essential server info and resources in one place.",
+            "Built on WordPress, the site includes key pages like Home, Rules, News, Events, and Gallery, each tailored to the community.",
+            "The layout is clean and intuitive, letting visitors move between sections and find what they need without any hassle.",
+            "Extras like interactive elements, embedded media, and handy links round out the browsing experience.",
+            "Every page is fully mobile-friendly, so it looks and works great on phones and tablets too.",
+            "The BloodCraft website acts as a central hub where players can catch up on server news, join events, and connect with the community."
+         ]
+      },
+      "terrarium": {
+         "description": "website for a Minecraft server",
+         "content": [
+            "Terrarium is the website for the Terrarium Worlds Minecraft server, built to put all the essential info and resources players need in one place.",
+            "Built on WordPress, the site includes several main pages — Home, Rules, Shop, About the Project, and Wiki.",
+            "Its organized layout makes it easy for visitors to move between sections and quickly find what they're looking for.",
+            "Extras like interactive elements, embedded guides, and quick links help round out the experience.",
+            "The Terrarium Worlds website blends functionality with good looks, serving as a central hub for the server community.",
+            "Every page is fully responsive, making it easy to browse smoothly from phones and tablets."
+         ]
+      },
+      "magma": {
+         "description": "time tracking web project",
+         "content": [
+            "Magma is a web app built to help you track and plan your time in detail. Its biggest strength is reliability and security — all your data stays local, stored right in your browser cache. You can fully tailor the app to your liking, switching between light and dark themes, changing the background image, and shaping a workspace that feels personal and comfortable.",
+            "With Magma, you can build trackers to monitor how you're spending your time, view charts to break down your personal time usage, and keep tabs on both good and bad habits to fine-tune your routine. A handy calendar helps you plan your days efficiently, and customizable settings let you pick your preferred language or theme so the app feels right for you.",
+            "The project is built with modern web tech, including React for a responsive, interactive interface and React Router for smooth, dynamic navigation between pages. Magma makes managing your time engaging, structured, and fully in your hands."
+         ]
+      },
+      "neoword": {
+         "description": "web-dictionary",
+         "content": [
+            "Neoword is a lightweight alternative to a traditional dictionary. It lets users build their own dictionaries and add words to them.",
+            "For practice, Neoword offers flashcards where you mark which words you remember and which you don't, making learning more interactive and effective.",
+            "Users can also personalize their experience by picking an accent color, giving the app a more comfortable and visually appealing feel."
+         ]
+      }
+   }
+}

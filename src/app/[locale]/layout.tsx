@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import { Geist } from "next/font/google"
 import { Playfair_Display } from "next/font/google"
-import "./globals.css"
+import { NextIntlClientProvider, hasLocale } from "next-intl"
+import "../globals.css"
+import { notFound } from "next/navigation"
+import { routing } from "@/i18n/routing"
 
 import Footer from "@/components/Footer/Footer"
 
@@ -23,15 +26,22 @@ export const metadata: Metadata = {
 
 interface RootProps {
    children: Readonly<React.ReactNode>
+   params: Promise<{ locale: string }>
 }
 
-export default function RootLayout({ children }: RootProps) {
+export default async function RootLayout({ children, params }: RootProps) {
+   const { locale } = await params
+   if (!hasLocale(routing.locales, locale)) {
+      notFound()
+   }
    return (
       <html lang="en">
          <body className={`${geistSans.variable} ${playfairDisplay.variable}`}>
             <div className="wrapper" id="root">
-               {children}
-               <Footer />
+               <NextIntlClientProvider>
+                  {children}
+                  <Footer />
+               </NextIntlClientProvider>
             </div>
          </body>
       </html>
