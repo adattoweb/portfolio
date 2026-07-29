@@ -31,7 +31,7 @@ export default function Preview() {
                scale={0.2}
                rotation={30}
             /> */}
-            {/* <Grainient
+            <Grainient
                color1="#202024"
                color2="#3e3e42"
                color3="#16161a"
@@ -54,7 +54,7 @@ export default function Preview() {
                centerX={0}
                centerY={0}
                zoom={0.9}
-            /> */}
+            />
             {/* <Silk speed={5} scale={1} color="#303136" noiseIntensity={1.5} rotation={0} /> */}
             <div className="absolute inset-0 flex flex-col justify-end items-center px-20">
                <GradientText
